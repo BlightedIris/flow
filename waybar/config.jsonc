@@ -1,0 +1,26 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 10,
+  "spacing": 1,
+  "modules-left": [
+    "river/tags"
+  ],
+  "modules-center": [
+    "river/window"
+  ],
+  "modules-right": [
+    "pulseaudio",
+    "network",
+    "cpu",
+    "memory",
+    "battery",
+    "tray"
+  ],
+  "river/tags" : {
+    "num-tags": 6,
+    "tag-labels" : ["I", "II", "III", "IV", "V", "VI" ],
+    "expand": true,
+    // "uide-vacant": true
+   },
+}

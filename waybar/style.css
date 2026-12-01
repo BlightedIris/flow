@@ -1,0 +1,26 @@
+window#waybar {
+  background: rgba(0, 0, 0, 0.0);
+  color: white;
+}
+
+#tags button {
+  font-family: "Redaction 50", "Regular";
+  font-weight: 400;
+  background: black;
+  color: white;
+
+  border: 1px solid white;
+  border-radius: 0px;
+  
+  padding: 0px;
+  padding-left: 2px;
+  padding-right: 2px;
+  margin: 2px;
+}
+
+#tags button:not(.focused) {
+  background: rgba(0,0,0,0.3);
+  border: none;
+}
+
+
