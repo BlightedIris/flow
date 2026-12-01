@@ -17,16 +17,21 @@ extern const struct river_context {
 extern const struct wayland_context {
 	struct wl_display *display;
 	struct wl_registry *registry;
-	struct river_context river;
+	int fd;
+	int events;
 };
 
 extern const struct dbus_context {
 	sd_bus *bus;
-	const char *bus_name;
-	const sd_bus_vtable *kappa_vtable;
+	sd_bus_slot *slot;
+	const char *interface;
+	const char *path;
+	const sd_bus_vtable *vtable;
+	int fd;
+	int events;
 };
 
-int get_wayland_context(struct wayland_context*);
-int get_dbus_context(struct dbus_context*, char*);
+int get_river_context(struct wayland_context*, struct river_context*);
+int get_dbus_context(struct dbus_context*);
 
 #endif
