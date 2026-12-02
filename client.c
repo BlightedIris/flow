@@ -47,7 +47,7 @@ int main(int argc, char *argv[])
     static struct dbus_context db_ctx = {0};
 		
 		int rv_rsp= get_river_context(&wl_ctx, &rv_ctx);
-		if (!rv_rsp == 0){
+		if (rv_rsp != 0){
 	    wl_display_disconnect(wl_ctx.display);
 			return 1;
 		}
@@ -59,20 +59,39 @@ int main(int argc, char *argv[])
 			sd_bus_flush_close_unref(db_ctx.bus);
     	return 1;
     }
-
+		printf("Entering polling loop\n");
     while (1) {
-    	struct pollfd fds[2];
+			while (wl_display_prepare_read(wl_ctx.display) != 0) {
+			    wl_display_dispatch_pending(wl_ctx.display);
+			}			
+			struct pollfd fds[2];
     	fds[0].fd = db_ctx.fd;
     	fds[0].events = db_ctx.events;
 
     	fds[1].fd = wl_ctx.fd;
     	fds[1].events = wl_ctx.events;
-    	int result = poll(fds, 2, 1000);
+    	int result = poll(fds, 2, -1);
+    	if (result < 0) {
+        wl_display_cancel_read(wl_ctx.display);
+        if (errno == EINTR)
+            continue;
+        perror("poll");
+        break;
+	    }
 
-    	
-    	sd_bus_process(db_ctx.bus, NULL);
+			if (fds[0].revents & POLLIN) {
+				printf("Processing D-Bus event\n");
+	    	while(sd_bus_process(db_ctx.bus, NULL)>0);
+			}
 
-    	
+
+			if (fds[1].revents & POLLIN) {
+				printf("Processing Wayland/river event\n");
+				wl_display_read_events(wl_ctx.display);
+				wl_display_dispatch_pending(wl_ctx.display);
+			}else {
+        wl_display_cancel_read(wl_ctx.display);
+	    }
     }
     
 		zriver_seat_status_v1_destroy(rv_ctx.river_seat);
