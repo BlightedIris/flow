@@ -89,7 +89,7 @@ int main(int argc, char *argv[])
 				printf("Processing Wayland/river event\n");
 				wl_display_read_events(wl_ctx.display);
 				wl_display_dispatch_pending(wl_ctx.display);
-			}else {
+			} else {
         wl_display_cancel_read(wl_ctx.display);
 	    }
     }

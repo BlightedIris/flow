@@ -42,6 +42,7 @@ static const sd_bus_vtable river_vtable[] = {
 	SD_BUS_VTABLE_END
 };
 
+
 int get_dbus_context(struct dbus_context *dbus) {
 		if (dbus == NULL)
         return -EINVAL;
@@ -70,5 +71,10 @@ int get_dbus_context(struct dbus_context *dbus) {
     	return EXIT_FAILURE;
   	}
 
+		r = subscribe(dbus);
+		if (r < 0) {
+    	fprintf(stderr, "Subscription failed: %s\n", strerror(-r));
+    	return EXIT_FAILURE;
+  	}
 		return 0;
 }
